@@ -135,7 +135,11 @@ export default function ApartmentInspections() {
               </p>
               <div className="mt-2">
                 <Link href="/commercial-property-condition-assessments-sacramento#quote-form">
-                  <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono text-xs tracking-widest uppercase h-12 px-8 font-bold">
+                  <Button
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono text-xs tracking-widest uppercase h-12 px-8 font-bold"
+                    data-track-event="commercial_quote_cta_click"
+                    data-track-location="apartment-body"
+                  >
                     Request Custom Quote
                   </Button>
                 </Link>
@@ -186,11 +190,17 @@ export default function ApartmentInspections() {
           <a
             href={PHONE_TEL_HREF}
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono text-xs tracking-widest uppercase h-12 px-8 font-bold flex items-center justify-center transition-colors w-full sm:w-auto"
+            data-track-event="phone_click"
+            data-track-location="apartment-cta"
           >
             Call {PHONE_DISPLAY}
           </a>
           <Link href="/commercial-property-condition-assessments-sacramento#quote-form">
-            <a className="border border-border hover:border-white text-white font-mono text-xs tracking-widest uppercase h-12 px-8 flex items-center justify-center transition-colors w-full sm:w-auto">
+            <a
+              className="border border-border hover:border-white text-white font-mono text-xs tracking-widest uppercase h-12 px-8 flex items-center justify-center transition-colors w-full sm:w-auto"
+              data-track-event="commercial_quote_cta_click"
+              data-track-location="apartment-cta"
+            >
               Submit Specifications
             </a>
           </Link>
