@@ -52,8 +52,11 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3 group self-start">
               <div className="flex items-center justify-center transition-opacity group-hover:opacity-90">
                 <img
-                  src="/assets/prospec-logo.png"
+                  src="/assets/prospec-logo-display.webp"
                   alt="ProSpec Inspections logo"
+                  width={200}
+                  height={205}
+                  loading="lazy"
                   className="h-11 w-auto object-contain"
                 />
               </div>

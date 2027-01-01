@@ -50,8 +50,10 @@ export default function Header() {
         <Link href="/" className="flex items-center gap-3 group shrink-0 mr-4">
           <div className="flex items-center justify-center transition-opacity group-hover:opacity-90">
             <img
-              src="/assets/prospec-logo.png"
+              src="/assets/prospec-logo-display.webp"
               alt="ProSpec Inspections logo"
+              width={200}
+              height={205}
               className="h-11 sm:h-12 md:h-14 max-h-[56px] w-auto object-contain"
             />
           </div>

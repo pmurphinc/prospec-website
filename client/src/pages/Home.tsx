@@ -89,6 +89,9 @@ export default function Home() {
           <img
             src="/assets/hero-modern-home.webp"
             alt=""
+            width={2016}
+            height={1152}
+            fetchPriority="high"
             onError={(e) => { e.currentTarget.style.display = "none"; }}
             className="w-full h-full object-cover opacity-35 filter brightness-75 contrast-110"
           />
@@ -429,6 +432,9 @@ export default function Home() {
           <img
             src="/assets/hero-modern-home.webp"
             alt=""
+            width={2016}
+            height={1152}
+            loading="lazy"
             onError={(e) => { e.currentTarget.style.display = "none"; }}
             className="w-full h-full object-cover opacity-15 filter grayscale brightness-50"
           />
