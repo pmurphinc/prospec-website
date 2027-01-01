@@ -20,6 +20,14 @@ import {
 } from "../shared/business";
 
 // ─── LocalBusiness / HomeAndConstructionBusiness ─────────────────────────────
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: BUSINESS_NAME,
+  alternateName: "ProSpec",
+  url: `${BASE_URL}/`,
+};
+
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -37,6 +45,7 @@ const localBusinessSchema = {
     name: INSPECTOR_NAME,
     jobTitle: INSPECTOR_TITLE,
     identifier: INTERNACHI_ID,
+    sameAs: ["https://certifiedmasterinspector.org/verify/patrick-murphy-5529"],
   },
   // Only emitted when verified profile URLs exist — never an empty array.
   ...(SAME_AS.length > 0 ? { sameAs: [...SAME_AS] } : {}),
@@ -295,7 +304,7 @@ function buildBreadcrumb(items: Array<{ name: string; url: string }>) {
 function getSchemas(routePath: string): object[] {
   switch (routePath) {
     case "/":
-      return [localBusinessSchema];
+      return [websiteSchema, localBusinessSchema];
 
     case "/services":
       return [

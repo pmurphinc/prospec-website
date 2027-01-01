@@ -53,7 +53,7 @@ export default function Footer() {
               <div className="flex items-center justify-center transition-opacity group-hover:opacity-90">
                 <img
                   src="/assets/prospec-logo.png"
-                  alt="ProSpec Home Inspections logo"
+                  alt="ProSpec Inspections logo"
                   className="h-11 w-auto object-contain"
                 />
               </div>

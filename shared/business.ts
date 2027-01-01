@@ -9,7 +9,7 @@
  * certifications that are not visibly supported on the site.
  */
 
-export const BUSINESS_NAME = "ProSpec Home Inspections";
+export const BUSINESS_NAME = "ProSpec Inspections";
 export const INSPECTOR_NAME = "Patrick Murphy";
 export const INSPECTOR_TITLE = "Certified Master Inspector";
 export const INTERNACHI_ID = "NACHI17030156";

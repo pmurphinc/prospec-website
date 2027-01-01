@@ -51,7 +51,7 @@ export default function Header() {
           <div className="flex items-center justify-center transition-opacity group-hover:opacity-90">
             <img
               src="/assets/prospec-logo.png"
-              alt="ProSpec Home Inspections logo"
+              alt="ProSpec Inspections logo"
               className="h-11 sm:h-12 md:h-14 max-h-[56px] w-auto object-contain"
             />
           </div>

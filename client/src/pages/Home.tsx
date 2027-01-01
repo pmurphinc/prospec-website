@@ -81,11 +81,7 @@ export default function Home() {
 
   return (
     <Layout>
-      <SEO
-        title="ProSpec - Sacramento's Certified Master Home Inspector"
-        description="Schedule Sacramento's premier Certified Master Home Inspector. Same-day digital reports. 20 years of construction experience. Serving Sacramento, Folsom, and surrounding areas."
-        canonicalUrl="https://www.weareprospec.com/"
-      />
+      <SEO routePath="/" />
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[85vh] flex items-center border-b border-border overflow-hidden">
         {/* Compressed background image with low-key dramatic sunset lighting */}
@@ -116,8 +112,8 @@ export default function Home() {
 
               <p className="font-sans text-sm md:text-base text-muted-foreground leading-relaxed max-w-xl">
                 Same-day reports. 20 years of construction & inspection
-                experience. Providing uncompromising physical due diligence
-                across Sacramento, Folsom, and the greater Sacramento Valley.
+                experience. Thorough home and commercial property inspections
+                across Sacramento, Folsom, and El Dorado County.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mt-4">

@@ -63,8 +63,6 @@ type LocalPage = {
   slug: string;
   city: string;
   region: string;
-  title: string;
-  description: string;
   // Hero
   heroEyebrow: string;
   /** Optional H1 override. Defaults to "Home Inspection in {city}, CA". */
@@ -121,9 +119,6 @@ const LOCAL_PAGES: Record<string, LocalPage> = {
     slug: "home-inspection-sacramento",
     city: "Sacramento",
     region: "Sacramento County",
-    title: "Home Inspection Sacramento CA | ProSpec Home Inspections",
-    description:
-      "Schedule a Sacramento home inspection with ProSpec. Buyer, pre-listing, new construction, and 11-month warranty inspections by a Certified Master Inspector serving Midtown, Land Park, Pocket, and Natomas.",
     heroEyebrow: "Capital City Residential Inspections",
     introParagraphs: [
       "Sacramento is one of California's most layered housing markets, where Craftsman bungalows in Midtown and Land Park sit a few blocks from mid-century ranch homes, infill condos, and master-planned subdivisions in Natomas and the Pocket. ProSpec inspects across that full range, giving buyers, sellers, agents, and investors a clear read on a home before contingencies are removed.",
@@ -252,9 +247,6 @@ const LOCAL_PAGES: Record<string, LocalPage> = {
     slug: "home-inspection-folsom",
     city: "Folsom",
     region: "Sacramento County / Highway 50 corridor",
-    title: "Home Inspection Folsom CA | ProSpec Home Inspections",
-    description:
-      "Folsom home inspections for buyers, sellers, new construction owners, and 11-month warranty reviews. Detailed reports for Empire Ranch, Folsom Ranch, and established neighborhoods from ProSpec.",
     heroEyebrow: "Folsom & Highway 50 Corridor",
     introParagraphs: [
       "Folsom blends newer master-planned communities like Folsom Ranch and Empire Ranch with established neighborhoods near the historic district and Folsom Lake. That mix means an inspection here can swing from a recently completed production home to a twenty-year-old property with its first round of aging systems, and ProSpec adapts the review accordingly.",
@@ -382,9 +374,6 @@ const LOCAL_PAGES: Record<string, LocalPage> = {
     slug: "home-inspection-el-dorado-hills",
     city: "El Dorado Hills",
     region: "El Dorado County",
-    title: "Home Inspection El Dorado Hills CA | ProSpec",
-    description:
-      "El Dorado Hills home inspections for larger homes, hillside lots, roof systems, drainage, decks, crawlspaces, and premium home due diligence by a Certified Master Inspector.",
     heroEyebrow: "El Dorado County Hillside Estates",
     introParagraphs: [
       "El Dorado Hills is defined by larger homes on sloped, view-oriented lots in communities like Serrano, Blackstone, and the neighborhoods rising above Highway 50. These properties carry features rarely seen on a flat valley lot — multi-level grading, extensive decking, retaining elements, and significant mechanical systems — and each of those deserves careful attention during an inspection.",
@@ -511,9 +500,6 @@ const LOCAL_PAGES: Record<string, LocalPage> = {
     slug: "home-inspection-placerville",
     city: "Placerville",
     region: "El Dorado County foothills",
-    title: "Home Inspector Placerville, CA | ProSpec Home Inspections",
-    description:
-      "Schedule a thorough Placerville home inspection with Patrick Murphy, Certified Master Inspector. Local El Dorado County experience, clear reports and online scheduling.",
     heroEyebrow: "Historic Foothill Properties",
     h1Heading: "Home Inspections in",
     introParagraphs: [
@@ -719,9 +705,6 @@ const LOCAL_PAGES: Record<string, LocalPage> = {
     slug: "home-inspection-shingle-springs",
     city: "Shingle Springs",
     region: "El Dorado County foothills",
-    title: "Home Inspection Shingle Springs CA | ProSpec",
-    description:
-      "Shingle Springs home inspections for foothill properties, larger lots, manufactured homes, drainage, roofs, decks, crawlspaces, and buyer due diligence by a Certified Master Inspector.",
     heroEyebrow: "Rural Foothill Acreage",
     introParagraphs: [
       "Shingle Springs sits along Highway 50 in the El Dorado County foothills, where properties tend toward larger lots, acreage, and a wide mix of home types — from production homes in newer subdivisions to custom builds and manufactured homes set back on wooded parcels. ProSpec inspects across that variety with a scope matched to each property.",
@@ -845,17 +828,12 @@ export default function LocalHomeInspection() {
   const [location] = useLocation();
   const page =
     LOCAL_PAGES[location] ?? LOCAL_PAGES["/home-inspection-sacramento"];
-  const canonicalUrl = `https://www.weareprospec.com/${page.slug}`;
 
   useViewService("residential_home_inspection", page.slug);
 
   return (
     <Layout>
-      <SEO
-        title={page.title}
-        description={page.description}
-        canonicalUrl={canonicalUrl}
-      />
+      <SEO routePath={`/${page.slug}`} />
 
       {/* HERO */}
       <section className="relative min-h-[62vh] flex items-center border-b border-border overflow-hidden">

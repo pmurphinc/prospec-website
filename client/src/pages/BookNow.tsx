@@ -98,12 +98,7 @@ export default function BookNow() {
 
   return (
     <Layout>
-      <SEO
-        title="Schedule Your Inspection Online | ProSpec Sacramento"
-        description="Book your residential home inspection online with ProSpec. Review real-time availability, select service add-ons, and secure your inspection slot in minutes. Same-day reports."
-        canonicalUrl="https://www.weareprospec.com/booknow"
-        robots="noindex, follow"
-      />
+      <SEO routePath="/booknow" />
       {/* Page Header */}
       <section className="border-b border-border bg-card/10 py-12 md:py-16">
         <div className="container">

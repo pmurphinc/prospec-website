@@ -48,7 +48,7 @@ const ROUTE_CONTENT: Record<string, StaticContent> = {
   "/": {
     h1: "Sacramento’s Certified Master Home Inspector",
     intro: [
-      "Same-day reports. 20 years of construction & inspection experience. Providing uncompromising physical due diligence across Sacramento, Folsom, and the greater Sacramento Valley.",
+      "Same-day reports. 20 years of construction & inspection experience. Thorough home and commercial property inspections across Sacramento, Folsom, and El Dorado County.",
     ],
     price: RESIDENTIAL_PRICE,
   },
@@ -229,6 +229,17 @@ export function getStaticContent(routePath: string): string {
     ? `\n        <p>${escapeHtml(content.price)}</p>`
     : "";
 
+  // Expose the same service-area navigation that appears in the site footer.
+  const relatedLinks = routePath === "/" || routePath === "/services"
+    ? `<nav aria-label="Inspection service areas"><p>Areas we serve: ${[
+        ["Sacramento", "/home-inspection-sacramento"],
+        ["Folsom", "/home-inspection-folsom"],
+        ["El Dorado Hills", "/home-inspection-el-dorado-hills"],
+        ["Placerville", "/home-inspection-placerville"],
+        ["Shingle Springs", "/home-inspection-shingle-springs"],
+      ].map(([city, href]) => `<a href="${href}" style="${LINK_STYLE}">${city} home inspections</a>`).join(" &nbsp;·&nbsp; ")}</p></nav>`
+    : "";
+
   // Booking CTA is a real anchor so it works, and is measurable, without JS.
   return `<div id="prospec-static-content" style="${WRAPPER_STYLE}">
         <h1 style="${H1_STYLE}">${escapeHtml(content.h1)}</h1>
@@ -240,6 +251,7 @@ export function getStaticContent(routePath: string): string {
           &nbsp;·&nbsp;
           <a href="${BASE_URL}/booknow" style="${LINK_STYLE}" data-track-event="booking_cta_click" data-track-location="static-fallback">Schedule Your Inspection</a>
         </p>
+        ${relatedLinks}
         <p>${escapeHtml(BUSINESS_NAME)} — Patrick Murphy, Certified Master Inspector. Serving Sacramento, Folsom, and El Dorado County.</p>
       </div>`;
 }

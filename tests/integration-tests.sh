@@ -31,7 +31,7 @@ echo "────────────────────────�
 echo ""
 echo "1. Homepage metadata in raw HTML"
 HOMEPAGE=$(curl -s "$BASE_URL/")
-if echo "$HOMEPAGE" | grep -q '<title>ProSpec Home Inspections'; then
+if echo "$HOMEPAGE" | grep -q '<title>Sacramento Home Inspections | ProSpec Inspections</title>'; then
   pass "Title tag present"
 else
   fail "Title tag missing"

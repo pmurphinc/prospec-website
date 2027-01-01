@@ -40,11 +40,7 @@ export default function Reviews() {
 
   return (
     <Layout>
-      <SEO
-        title="ProSpec Home Inspection Reviews | Sacramento & El Dorado County"
-        description="Read reviews from ProSpec clients throughout Sacramento, Folsom, Placerville and El Dorado County. Inspections performed by Patrick Murphy, Certified Master Inspector."
-        canonicalUrl="https://www.weareprospec.com/reviews"
-      />
+      <SEO routePath="/reviews" />
       {/* Page Header */}
       <section className="border-b border-border bg-card/10 py-16 md:py-24">
         <div className="container">

@@ -57,11 +57,7 @@ export default function ApartmentInspections() {
 
   return (
     <Layout>
-      <SEO
-        title="Apartment & Multifamily Inspections Sacramento | ProSpec"
-        description="Apartment and multifamily property inspections in Sacramento for buyers, owners and rental investors, with unit, common-area and major-system reporting options."
-        canonicalUrl="https://www.weareprospec.com/apartment-building-inspections-sacramento"
-      />
+      <SEO routePath="/apartment-building-inspections-sacramento" />
       {/* Page Header */}
       <section className="border-b border-border bg-card/10 py-16 md:py-24">
         <div className="container">

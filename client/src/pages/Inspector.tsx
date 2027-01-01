@@ -29,11 +29,7 @@ export default function Inspector() {
 
   return (
     <Layout>
-      <SEO
-        title="Patrick Murphy, Certified Master Inspector | ProSpec Sacramento"
-        description="Meet Patrick Murphy, a second-generation property inspector with 20 years of construction and inspection experience in Sacramento and Folsom."
-        canonicalUrl="https://www.weareprospec.com/inspector"
-      />
+      <SEO routePath="/inspector" />
       {/* Editorial Hero Section */}
       <section className="border-b border-border py-16 md:py-24">
         <div className="container">

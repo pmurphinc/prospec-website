@@ -167,11 +167,7 @@ export default function Services() {
 
   return (
     <Layout>
-      <SEO
-        title="Residential & Commercial Property Inspections | ProSpec Sacramento"
-        description="Comprehensive property inspections by Certified Master Inspector Patrick Murphy. Serving Sacramento, Folsom, Roseville, and Davis. Same-day digital reports."
-        canonicalUrl="https://www.weareprospec.com/services"
-      />
+      <SEO routePath="/services" />
       {/* Page Header */}
       <section className="border-b border-border bg-card/10 py-16 md:py-24">
         <div className="container">

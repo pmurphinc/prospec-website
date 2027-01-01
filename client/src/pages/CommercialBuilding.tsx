@@ -58,11 +58,7 @@ export default function CommercialBuilding() {
 
   return (
     <Layout>
-      <SEO
-        title="Commercial Building Inspection Sacramento | ProSpec"
-        description="Commercial building inspections in Sacramento for buyers, owners, tenants, investors and brokers. Review major systems and request a scope-based quote from ProSpec."
-        canonicalUrl="https://www.weareprospec.com/commercial-building-inspections-sacramento"
-      />
+      <SEO routePath="/commercial-building-inspections-sacramento" />
       {/* Page Header */}
       <section className="border-b border-border bg-card/10 py-16 md:py-24">
         <div className="container">

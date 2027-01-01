@@ -50,11 +50,7 @@ export default function WarrantyInspection() {
 
   return (
     <Layout>
-      <SEO
-        title="11-Month Warranty Home Inspections | ProSpec Sacramento"
-        description="11-month builder warranty inspections in Sacramento and Folsom. Document visible concerns and settlement observations for builder review under the applicable warranty."
-        canonicalUrl="https://www.weareprospec.com/11-month-warranty-inspection"
-      />
+      <SEO routePath="/11-month-warranty-inspection" />
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center border-b border-border overflow-hidden">

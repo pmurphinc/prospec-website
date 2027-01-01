@@ -10,6 +10,7 @@ import {
   getCanonicalPath,
   type RouteMeta,
 } from "./routeMeta";
+import { BUSINESS_NAME } from "../shared/business";
 import { getJsonLd } from "./structuredData";
 import { getStaticContent } from "./staticContent";
 
@@ -140,7 +141,7 @@ function injectMeta(
     <meta property="og:description" content="${escapeHtml(meta.description)}" />
     ${!is404 ? `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />` : ""}
     <meta property="og:image" content="${escapeHtml(ogImage)}" />
-    <meta property="og:site_name" content="ProSpec Home Inspections" />
+    <meta property="og:site_name" content="${escapeHtml(BUSINESS_NAME)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
     <meta name="twitter:description" content="${escapeHtml(meta.description)}" />

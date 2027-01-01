@@ -50,11 +50,7 @@ export default function NewConstructionInspection() {
 
   return (
     <Layout>
-      <SEO
-        title="New Construction Home Inspections | ProSpec Sacramento"
-        description="Independent new construction home inspections in Sacramento, Folsom, and El Dorado Hills. Document observed concerns before your final builder walk-through."
-        canonicalUrl="https://www.weareprospec.com/new-construction-inspection"
-      />
+      <SEO routePath="/new-construction-inspection" />
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center border-b border-border overflow-hidden">
