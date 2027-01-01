@@ -10,6 +10,7 @@ import {
   getCanonicalPath,
   type RouteMeta,
 } from "./routeMeta";
+import { BUSINESS_NAME } from "../shared/business";
 import { getJsonLd } from "./structuredData";
 import { getStaticContent } from "./staticContent";
 
@@ -135,12 +136,13 @@ function injectMeta(
     ${!is404 ? `<link rel="canonical" href="${escapeHtml(meta.canonical)}" />` : ""}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    ${meta.canonical === "https://www.weareprospec.com/" ? '<link rel="preload" as="image" href="/assets/hero-modern-home.webp" fetchpriority="high" />' : ""}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${escapeHtml(meta.title)}" />
     <meta property="og:description" content="${escapeHtml(meta.description)}" />
     ${!is404 ? `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />` : ""}
     <meta property="og:image" content="${escapeHtml(ogImage)}" />
-    <meta property="og:site_name" content="ProSpec Home Inspections" />
+    <meta property="og:site_name" content="${escapeHtml(BUSINESS_NAME)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
     <meta name="twitter:description" content="${escapeHtml(meta.description)}" />

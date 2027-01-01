@@ -63,11 +63,7 @@ export default function CommercialPCA() {
 
   return (
     <Layout>
-      <SEO
-        title="Property Condition Assessments Sacramento | ProSpec"
-        description="Sacramento property condition assessments for commercial due diligence, with an agreed scope, major-system observations, deficiency reporting and capital-planning information."
-        canonicalUrl="https://www.weareprospec.com/commercial-property-condition-assessments-sacramento"
-      />
+      <SEO routePath="/commercial-property-condition-assessments-sacramento" />
       {/* Editorial Hero Section */}
       <section className="relative min-h-[60vh] flex items-center border-b border-border overflow-hidden">
         <div className="absolute inset-0 z-0">

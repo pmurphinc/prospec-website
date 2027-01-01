@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { getRouteMeta } from "@shared/routeMeta";
+import { BUSINESS_NAME } from "@shared/business";
 
 /*
   SEO Component — Client-Side Meta Tag Manager
@@ -11,13 +13,9 @@ import { useEffect } from "react";
 */
 
 interface SEOProps {
-  title: string;
-  description: string;
-  canonicalUrl?: string;
-  robots?: "index, follow" | "noindex, follow";
+  routePath: string;
 }
 
-const DEFAULT_CANONICAL_URL = "https://www.weareprospec.com";
 const DEFAULT_SOCIAL_IMAGE =
   "https://www.weareprospec.com/assets/prospec-og-image.jpg";
 
@@ -39,12 +37,14 @@ function upsertMeta(
   meta.setAttribute("content", content);
 }
 
-export default function SEO({
-  title,
-  description,
-  canonicalUrl = DEFAULT_CANONICAL_URL,
-  robots = "index, follow",
-}: SEOProps) {
+export default function SEO({ routePath }: SEOProps) {
+  const {
+    title,
+    description,
+    canonical: canonicalUrl,
+    robots = "index, follow",
+    ogImage = DEFAULT_SOCIAL_IMAGE,
+  } = getRouteMeta(routePath);
   useEffect(() => {
     document.title = title;
 
@@ -52,24 +52,33 @@ export default function SEO({
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:type", "website");
-    upsertMeta("property", "og:url", canonicalUrl);
-    upsertMeta("property", "og:image", DEFAULT_SOCIAL_IMAGE);
+    if (canonicalUrl) {
+      upsertMeta("property", "og:url", canonicalUrl);
+    } else {
+      document.querySelector('meta[property="og:url"]')?.remove();
+    }
+    upsertMeta("property", "og:site_name", BUSINESS_NAME);
+    upsertMeta("property", "og:image", ogImage);
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
-    upsertMeta("name", "twitter:image", DEFAULT_SOCIAL_IMAGE);
+    upsertMeta("name", "twitter:image", ogImage);
     upsertMeta("name", "robots", robots);
 
     let canonicalLink = document.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]'
     );
+    if (!canonicalUrl) {
+      canonicalLink?.remove();
+      return;
+    }
     if (!canonicalLink) {
       canonicalLink = document.createElement("link");
       canonicalLink.setAttribute("rel", "canonical");
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute("href", canonicalUrl);
-  }, [title, description, canonicalUrl, robots]);
+  }, [title, description, canonicalUrl, robots, ogImage]);
 
   return null;
 }

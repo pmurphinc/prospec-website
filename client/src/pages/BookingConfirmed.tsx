@@ -50,12 +50,7 @@ export default function BookingConfirmed() {
 
   return (
     <Layout>
-      <SEO
-        title="Inspection Request Confirmed | ProSpec Home Inspections"
-        description="Your ProSpec inspection request is confirmed. Here is what happens next, and how to reach Patrick Murphy if you need to change anything."
-        canonicalUrl="https://www.weareprospec.com/booking-confirmed"
-        robots="noindex, follow"
-      />
+      <SEO routePath="/booking-confirmed" />
 
       <section className="border-b border-border bg-card/10 py-16 md:py-24">
         <div className="container">

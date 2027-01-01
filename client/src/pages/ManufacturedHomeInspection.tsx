@@ -50,11 +50,7 @@ export default function ManufacturedHomeInspection() {
 
   return (
     <Layout>
-      <SEO
-        title="Manufactured & Mobile Home Inspections | ProSpec Sacramento"
-        description="Professional manufactured and mobile home inspections in Sacramento, Folsom, and El Dorado County. Clear, objective reporting by a Certified Master Inspector."
-        canonicalUrl="https://www.weareprospec.com/manufactured-home-inspection"
-      />
+      <SEO routePath="/manufactured-home-inspection" />
 
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center border-b border-border overflow-hidden">
